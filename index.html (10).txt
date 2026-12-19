@@ -95,6 +95,14 @@
       background: rgba(103, 209, 255, 0.08); border-left: 3px solid var(--frost);
       padding: 12px 16px; border-radius: 8px; color: var(--ice); font-size: 13px; margin-top: 14px;
     }
+    .map-frame {
+      width: 100%;
+      height: 400px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+      background: #0a1b2a;
+    }
     .donate-box {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
       background: rgba(245, 200, 76, 0.08); border: 1px solid rgba(245, 200, 76, 0.35);
@@ -134,6 +142,7 @@
     <nav>
       <a href="#overview">Overview</a>
       <a href="#geography">Geography &amp; History</a>
+      <a href="#map">Map</a>
       <a href="#government">Government</a>
       <a href="#donate">Support / Donate</a>
     </nav>
@@ -150,7 +159,8 @@
           by Rear Admiral Richard E. Byrd, it remains the largest unclaimed region on Earth.
         </p>
         <div class="btn-row">
-          <a href="#government" class="btn">View Government &amp; Leadership</a>
+          <a href="#map" class="btn">Explore Map</a>
+          <a href="#government" class="btn">Government &amp; Leadership</a>
           <a href="#donate" class="btn btn-donate">Support Marie Byrd Land</a>
         </div>
       </div>
@@ -212,6 +222,29 @@
         charter/conceptual state model of this portal. Under international law and the 1959 Antarctic Treaty,
         Marie Byrd Land has no permanent civilian population and remains unclaimed territory reserved for
         peaceful scientific research.
+      </div>
+    </section>
+
+    <section class="panel" id="map">
+      <h3>Geographic Map — Marie Byrd Land</h3>
+      <p>Interactive satellite/map view of Marie Byrd Land in West Antarctica:</p>
+      <iframe
+        class="map-frame"
+        title="Map of Marie Byrd Land"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Marie+Byrd+Land&t=k&z=4&output=embed"
+      ></iframe>
+      <div class="btn-row" style="margin-top:12px;">
+        <a
+          class="btn"
+          href="https://www.google.com/maps?biw=1920&bih=911&sca_esv=3712d1aaab5ff844&output=search&q=Marie+Byrd+Land&source=lnms&entry=mc"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open in Google Maps
+        </a>
       </div>
     </section>
 
@@ -292,7 +325,6 @@
           <strong style="display:block; margin-bottom:4px;">Official PayPal Contribution</strong>
           <span style="font-size:13px; color:var(--muted);">Secure external checkout via PayPal</span>
         </div>
-        <!-- Replace the href below with your PayPal Hosted Donate Button link or PayPal.Me link -->
         <a
           href="https://www.paypal.com/donate/?hosted_button_id=YOUR_HOSTED_BUTTON_ID"
           target="_blank"
