@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marie Byrd Land — Official Sovereign Charter Portal</title>
+  <style>
+    :root {
+      --bg: #07131e;
+      --panel: rgba(15, 34, 52, 0.86);
+      --border: rgba(145, 217, 255, 0.22);
+      --ice: #bfe9ff;
+      --frost: #67d1ff;
+      --white: #f4fbff;
+      --muted: #9bc1d9;
+      --deep: #04101a;
+      --gold: #f5c84c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #123552 0%, var(--bg) 55%, var(--deep) 100%);
+      color: var(--white);
+      line-height: 1.6;
+      direction: ltr;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 19, 30, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand svg { width: 48px; height: 32px; border-radius: 4px; border: 1px solid var(--border); flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 19px; letter-spacing: 0.4px; }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    nav a {
+      color: var(--ice); text-decoration: none; font-size: 13px;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid transparent;
+    }
+    nav a:hover { border-color: var(--border); background: rgba(103, 209, 255, 0.1); }
+    main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px;
+      align-items: center; margin-bottom: 36px;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    .badge {
+      display: inline-block; font-size: 12px; color: var(--frost);
+      background: rgba(103, 209, 255, 0.12); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #d6f3ff, #67d1ff);
+      color: #051624; font-weight: 700; text-decoration: none;
+      padding: 10px 18px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px;
+    }
+    .btn-donate {
+      background: linear-gradient(135deg, #ffe07d, var(--gold));
+      color: #141a24;
+    }
+    .flag-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .flag-card svg { width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.18); display: block; }
+    .flag-card small { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-bottom: 32px;
+    }
+    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .stat span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .stat strong { font-size: 20px; }
+    section.panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 24px;
+    }
+    section.panel h3 { margin: 0 0 12px; font-size: 20px; color: var(--ice); }
+    .notice {
+      background: rgba(103, 209, 255, 0.08); border-left: 3px solid var(--frost);
+      padding: 12px 16px; border-radius: 8px; color: var(--ice); font-size: 13px; margin-top: 14px;
+    }
+    .donate-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      background: rgba(245, 200, 76, 0.08); border: 1px solid rgba(245, 200, 76, 0.35);
+      border-radius: 12px; padding: 18px; margin-top: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--frost); font-weight: 600; }
+    .role-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px;
+      background: rgba(191, 233, 255, 0.14); color: var(--ice); border: 1px solid var(--border);
+    }
+    footer { border-top: 1px solid var(--border); padding: 20px; text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" aria-label="Marie Byrd Land Glacial Flag">
+        <defs>
+          <linearGradient id="skyMini" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#061d36"/>
+            <stop offset="100%" stop-color="#0f3e66"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="600" fill="url(#skyMini)"/>
+        <polygon points="0,330 140,280 260,360 450,420 640,360 760,280 900,330 900,600 0,600" fill="#e8f7ff"/>
+        <polygon points="0,410 180,350 450,460 720,350 900,410 900,600 0,600" fill="#7cd8ff"/>
+        <polygon points="0,480 220,420 450,520 680,420 900,480 900,600 0,600" fill="#dff5ff"/>
+        <polygon points="450,115 478,205 570,175 510,250 580,275 510,300 570,375 478,345 450,435 422,345 330,375 390,300 320,275 390,250 330,175 422,205" fill="#f7fdff" stroke="#7cd8ff" stroke-width="6"/>
+      </svg>
+      <div>
+        <h1>Marie Byrd Land</h1>
+        <p>Official Sovereign Charter Portal</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#geography">Geography &amp; History</a>
+      <a href="#government">Government</a>
+      <a href="#donate">Support / Donate</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="overview">
+      <div>
+        <span class="badge">West Antarctica • Charter State Concept</span>
+        <h2>Marie Byrd Land</h2>
+        <p>
+          Located east of the Ross Ice Shelf and the Ross Sea in the South Pacific sector of Antarctica,
+          Marie Byrd Land spans <strong>1,610,000 km²</strong> (including Eights Coast). Discovered in 1929
+          by Rear Admiral Richard E. Byrd, it remains the largest unclaimed region on Earth.
+        </p>
+        <div class="btn-row">
+          <a href="#government" class="btn">View Government &amp; Leadership</a>
+          <a href="#donate" class="btn btn-donate">Support Marie Byrd Land</a>
+        </div>
+      </div>
+
+      <div class="flag-card">
+        <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Glacial Flag of Marie Byrd Land">
+          <defs>
+            <linearGradient id="glacialSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#051a30"/>
+              <stop offset="55%" stop-color="#0c3458"/>
+              <stop offset="100%" stop-color="#17527d"/>
+            </linearGradient>
+            <linearGradient id="iceLight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#bceaff"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="600" fill="url(#glacialSky)"/>
+          <polygon points="450,255 150,0 245,0" fill="#5fd0ff" opacity="0.16"/>
+          <polygon points="450,255 655,0 750,0" fill="#5fd0ff" opacity="0.16"/>
+          <polygon points="0,320 135,275 265,345 450,415 635,345 765,275 900,320 900,600 0,600" fill="url(#iceLight)"/>
+          <polygon points="0,385 170,335 315,405 450,455 585,405 730,335 900,385 900,600 0,600" fill="#5ecfff"/>
+          <polygon points="0,455 215,395 450,505 685,395 900,455 900,600 0,600" fill="#e6f7ff"/>
+          <polygon points="0,535 280,475 450,565 620,475 900,535 900,600 0,600" fill="#93dfff"/>
+          <g transform="translate(450,235)">
+            <polygon points="0,-125 22,-32 105,-68 42,0 115,28 42,42 82,112 12,56 0,130 -12,56 -82,112 -42,42 -115,28 -42,0 -105,-68 -22,-32" fill="#f7fdff"/>
+            <polygon points="0,-125 0,0 22,-32" fill="#bceaff"/>
+            <polygon points="105,-68 0,0 42,0" fill="#92ddff"/>
+            <polygon points="115,28 0,0 42,42" fill="#bceaff"/>
+            <polygon points="82,112 0,0 12,56" fill="#7fd4ff"/>
+            <polygon points="0,130 0,0 -12,56" fill="#bceaff"/>
+            <polygon points="-82,112 0,0 -42,42" fill="#92ddff"/>
+            <polygon points="-115,28 0,0 -42,0" fill="#bceaff"/>
+            <polygon points="-105,-68 0,0 -22,-32" fill="#7fd4ff"/>
+          </g>
+        </svg>
+        <small>Official Glacial Flag — Faceted Polar Star &amp; Crystalline Ice Ridges</small>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>Total Area</span><strong>1,610,000 km²</strong></div>
+      <div class="stat"><span>Population (Charter)</span><strong>8,000</strong></div>
+      <div class="stat"><span>Discovered</span><strong>1929</strong></div>
+      <div class="stat"><span>Antarctic Treaty Signed</span><strong>1959</strong></div>
+    </div>
+
+    <section class="panel" id="geography">
+      <h3>Geography &amp; Historical Overview</h3>
+      <p>
+        Marie Byrd Land lies east of the Ross Ice Shelf and the Ross Sea, stretching eastward toward Eights Coast
+        in West Antarctica. In 1929, explorer Richard E. Byrd discovered and named the region. In 1939, U.S.
+        President Franklin D. Roosevelt instructed the U.S. Antarctic Service Expedition to take steps toward
+        claiming parts of Antarctica as U.S. territory. However, those steps were never formalized before the
+        signing of the 1959 Antarctic Treaty, leaving the region unclaimed by any sovereign nation.
+      </p>
+      <div class="notice">
+        <strong>Scientific &amp; Legal Note:</strong> The population of <strong>8,000</strong> reflects the
+        charter/conceptual state model of this portal. Under international law and the 1959 Antarctic Treaty,
+        Marie Byrd Land has no permanent civilian population and remains unclaimed territory reserved for
+        peaceful scientific research.
+      </div>
+    </section>
+
+    <section class="panel" id="government">
+      <h3>Government &amp; Leadership</h3>
+      <p>Founding leadership, executive cabinet, and high judicial offices of Marie Byrd Land:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role / Title</th>
+            <th>Mandate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Salh Alheib Klel</strong></td>
+            <td><span class="role-badge">President &amp; Founder / Owner</span></td>
+            <td>Head of State, Sovereign Charter &amp; Strategic Vision</td>
+          </tr>
+          <tr>
+            <td><strong>Yousef</strong></td>
+            <td><span class="role-badge">Vice President &amp; Co-Owner</span></td>
+            <td>Deputy Head of State, Succession &amp; Internal Oversight</td>
+          </tr>
+          <tr>
+            <td><strong>Maryam</strong></td>
+            <td><span class="role-badge">Prime Minister &amp; Head of Cabinet</span></td>
+            <td>Executive Coordination, National Policy &amp; Ministerial Governance</td>
+          </tr>
+          <tr>
+            <td><strong>Hajar</strong></td>
+            <td><span class="role-badge">Chief Justice &amp; Minister of Sovereign Law</span></td>
+            <td>Charter Interpretation, High Court &amp; Legal Frameworks</td>
+          </tr>
+          <tr>
+            <td><strong>Noor</strong></td>
+            <td><span class="role-badge">Minister of Culture, Education &amp; Humanitarian Affairs</span></td>
+            <td>National Heritage, Civic Programs &amp; Global Outreach</td>
+          </tr>
+          <tr>
+            <td><strong>Rami</strong></td>
+            <td><span class="role-badge">Minister of Foreign Affairs &amp; Diplomacy</span></td>
+            <td>External Relations, Treaty Liaison &amp; Protocol</td>
+          </tr>
+          <tr>
+            <td><strong>Mohammad</strong></td>
+            <td><span class="role-badge">Minister of Finance &amp; Treasury</span></td>
+            <td>Budget, Sovereign Reserves &amp; Economic Policy</td>
+          </tr>
+          <tr>
+            <td><strong>Ibrahim</strong></td>
+            <td><span class="role-badge">Minister of Polar Science &amp; Infrastructure</span></td>
+            <td>Research Stations, Subglacial Mapping &amp; Logistics</td>
+          </tr>
+          <tr>
+            <td><strong>Saif</strong></td>
+            <td><span class="role-badge">Minister of Defense &amp; Civil Security</span></td>
+            <td>Territory Protection, Emergency Response &amp; Maritime Safety</td>
+          </tr>
+          <tr>
+            <td><strong>Raed</strong></td>
+            <td><span class="role-badge">Minister of Digital Affairs &amp; Media</span></td>
+            <td>National Portal, Communications &amp; Public Archive</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="donate">
+      <h3>Support Marie Byrd Land</h3>
+      <p>
+        Contributions support the digital portal, public charter archives, and community initiatives of Marie Byrd Land.
+        Payments are processed securely via PayPal without exposing the recipient's private email address in this page's code.
+      </p>
+      <div class="donate-box">
+        <div>
+          <strong style="display:block; margin-bottom:4px;">Official PayPal Contribution</strong>
+          <span style="font-size:13px; color:var(--muted);">Secure external checkout via PayPal</span>
+        </div>
+        <!-- Replace the href below with your PayPal Hosted Donate Button link or PayPal.Me link -->
+        <a
+          href="https://www.paypal.com/donate/?hosted_button_id=YOUR_HOSTED_BUTTON_ID"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-donate"
+        >
+          Donate with PayPal
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    All Rights Reserved © 2026 Marie Byrd Land • Founder &amp; Owner: Salh Alheib Klel (heib12)
+  </footer>
+</body>
+</html>
